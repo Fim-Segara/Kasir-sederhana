@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     public function index(){
+        if(Auth::check()){
+            return redirect()->back();
+        } #setelah ke dashboard tidak bisa kembali ke login
         return view('login');
     }
 
@@ -34,6 +37,9 @@ class AuthController extends Controller
     }
 
     public function register(){
+        if(Auth::check()){
+            return redirect()->back();
+        } #setelah ke dashboard tidak bisa kembali ke login
         return view('register');
     }
 

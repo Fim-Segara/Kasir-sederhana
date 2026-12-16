@@ -22,10 +22,22 @@ class BarangController extends Controller
             'nama_barang' => 'required|string|max:255',
             'harga_barang' => 'required|numeric',
             'stok' => 'required|integer',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $berhasil = Barang::create($barang);
-        if($berhasil){
+        // Handle file upload
+        $imgName = time() . '_' . $request->file('gambar')->getClientOriginalName();
+        $imgPath = $request->file('gambar')->storeAs('images', $imgName, 'public');
+
+        $brg = new Barang();
+        $brg->kode_barang = $request->kode_barang;
+        $brg->nama_barang = $request->nama_barang;
+        $brg->harga_barang = $request->harga_barang;
+        $brg->stok = $request->stok;
+        $brg->gambar = $imgName;
+        $brg->save();
+
+        if($brg){
             return redirect('/');
         }else{
             return redirect('add-barang');

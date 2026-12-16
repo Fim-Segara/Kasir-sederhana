@@ -9,7 +9,7 @@
 <body>
     <h1>Dashboard</h1>
 
-    #logout
+    {{-- logout --}}
     <a href="{{ url('/logout') }}">Logout</a>
 </body>
 </html>

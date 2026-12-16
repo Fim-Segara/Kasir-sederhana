@@ -11,6 +11,7 @@ class Barang extends Model
         'nama_barang',
         'harga_barang',
         'stok',
+        'gambar'
     ];
 
     public function DetailTransaksi(){

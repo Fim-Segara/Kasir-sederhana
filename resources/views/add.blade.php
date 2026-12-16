@@ -20,7 +20,7 @@
         </div>
 
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden p-6">
-            <form action="{{ url('/post-barang') }}" method="POST">
+            <form action="{{ url('/post-barang') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-5">
                     <label for="kode_barang" class="block mb-2 text-sm font-medium text-gray-700">Kode Barang</label>
@@ -41,6 +41,11 @@
                         <label for="stok" class="block mb-2 text-sm font-medium text-gray-700">Stok</label>
                         <input type="number" id="stok" name="stok" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 outline-none transition-colors" placeholder="0" required>
                     </div>
+                </div>
+
+                <div class="mb-5">
+                    <label for="gambar" class="block mb-2 text-sm font-medium text-gray-700">Gambar</label>
+                    <input type="file" id="gambar" name="gambar" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 outline-none transition-colors" placeholder="URL gambar barang" required>
                 </div>
 
                 <div class="flex justify-end gap-3 border-t border-gray-100 pt-5 mt-2">

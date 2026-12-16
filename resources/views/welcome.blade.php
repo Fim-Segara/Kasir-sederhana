@@ -26,6 +26,7 @@
                     <thead>
                         <tr class="bg-gray-50 border-b border-gray-200 text-sm font-semibold text-gray-600 uppercase tracking-wider">
                             <th class="p-4">No</th>
+                            <th class="p-4">Gambar</th>
                             <th class="p-4">Kode Barang</th>
                             <th class="p-4">Nama Barang</th>
                             <th class="p-4">Harga</th>
@@ -38,6 +39,11 @@
                         @forelse($barang as $index => $item)
                         <tr class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
                             <td class="p-4">{{ $index + 1 }}</td>
+                            <td class="p-4">
+                                @if ($item->gambar)
+                                    <img src="{{ asset('storage/images/' . $item->gambar) }}" alt="{{ $item->nama }}" class="w-16 h-16 object-cover rounded-lg">
+                                @endif
+                            </td>
                             <td class="p-4 font-medium text-gray-900">{{ $item->kode_barang }}</td>
                             <td class="p-4 font-medium text-gray-900">{{ $item->nama_barang }}</td>
                             <td class="p-4">Rp.{{ number_format($item->harga_barang, 0, ',', '.') }}</td>
