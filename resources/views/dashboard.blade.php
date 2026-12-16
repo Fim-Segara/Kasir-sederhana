@@ -8,6 +8,8 @@
 </head>
 <body>
     <h1>Dashboard</h1>
+
+    #logout
     <a href="{{ url('/logout') }}">Logout</a>
 </body>
 </html>
