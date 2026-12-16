@@ -25,7 +25,7 @@ class AuthController extends Controller
         $auth = Auth::attempt($credential);
 
         if($auth){
-            return view('dashboard');
+            return redirect('/dashboard');
         }else{
             return redirect()->back()->with('error','Password salah');
         }
@@ -63,5 +63,11 @@ class AuthController extends Controller
         }else{
             return redirect()->back()->with('error','Gagal mendaftar, silahkan coba lagi');
         }
+    }
+
+    #logout
+    public function logout() {
+        Auth::logout();
+        return redirect('/login')->with('success','Berhasil logout');
     }
 }
