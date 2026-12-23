@@ -4,9 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\AuthController;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+/*Route::get('/', function () {
+    return view('welcome');
+});*/
 
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login-post', [AuthController::class, 'loginProses']);

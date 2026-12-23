@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    //Login
     public function index(){
         if(Auth::check()){
             return redirect()->back();
-        } #setelah ke dashboard tidak bisa kembali ke login
-        return view('login');
+        } #jika sudah login tidak bisa ke halaman login kembali
+        return view('login'); #memang belum login tampilkan halaman login
     }
 
     public function loginProses(Request $request){
@@ -28,7 +29,7 @@ class AuthController extends Controller
         $auth = Auth::attempt($credential);
 
         if($auth){
-            return redirect('/dashboard');
+            return redirect('/');
         }else{
             return redirect()->back()->with('error','Password salah');
         }

@@ -20,7 +20,7 @@
         </div>
 
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden p-6">
-            <form action="{{ url('/proses-edit-barang') }}" method="POST">
+            <form action="{{ url('/proses-edit-barang') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="barang_id" value="{{ $barang->id }}">
                 <div class="mb-5">
@@ -42,6 +42,18 @@
                         <label for="stok" class="block mb-2 text-sm font-medium text-gray-700">Stok</label>
                         <input value="{{ $barang->stok }}" type="number" id="stok" name="stok" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 outline-none transition-colors" placeholder="0" required>
                     </div>
+                </div>
+
+                <div class="mb-5">
+                    <label for="gambar" class="block mb-2 text-sm font-medium text-gray-700">Gambar Barang (Opsional)</label>
+                    @if($barang->gambar)
+                        <div class="mb-2">
+                            <span class="text-xs text-gray-500">Gambar Saat Ini:</span><br>
+                            <img src="{{ asset('storage/images/' . $barang->gambar) }}" alt="{{ $barang->nama_barang }}" class="w-20 h-20 object-cover rounded-lg border mt-1">
+                        </div>
+                    @endif
+                    <input type="file" id="gambar" name="gambar" class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none">
+                    <p class="mt-1 text-xs text-gray-500">PNG, JPG, GIF atau SVG</p>
                 </div>
 
                 <div class="flex justify-end gap-3 border-t border-gray-100 pt-5 mt-2">
